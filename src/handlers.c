@@ -64,7 +64,7 @@ bool event_is_ignored(const int sequence, const int response_type) {
     }
 
     SLIST_FOREACH (event, &ignore_events, ignore_events) {
-        if (event->sequence != sequence) {
+        if ((event->sequence & 0xFFFF) != (sequence & 0xFFFF)) {
             continue;
         }
 
